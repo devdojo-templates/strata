@@ -1,0 +1,54 @@
+# The visual editor's contract for components/footer.html — these fields
+# surface under the Layout tab. Field names are camelCase, matching the props
+# they fill. The explore repeater edits site.json's footer_explore key.
+title: Footer
+description: Brand, tagline, explore and contact columns, the grand wordmark, and the legal line
+fields:
+    brand:
+        type: text
+        label: Brand name
+        default: "Strata"
+    tagline:
+        type: textarea
+        label: Tagline
+        rows: 3
+        default: "A private real-estate practice representing a small collection of exceptional homes — chosen with care, sold with discretion."
+    exploreHeading:
+        type: text
+        label: Links column heading
+        default: "Explore"
+    explore:
+        type: repeater
+        label: Explore links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.footer_explore
+        sub_fields:
+            text:
+                type: text
+                label: Text
+                default: "New link"
+            url:
+                type: url
+                label: Link
+                default: "/"
+    contactHeading:
+        type: text
+        label: Contact column heading
+        default: "Contact"
+    address:
+        type: text
+        label: Address
+        default: "1200 Coast Village Road, Montecito, CA 93108"
+    email:
+        type: text
+        label: Email address
+        default: "hello@strata.estate"
+    phone:
+        type: text
+        label: Phone number
+        default: "+1 (805) 555-0100"
+    copyright:
+        type: text
+        label: Copyright line
+        default: "© 2026 Strata Estates. All rights reserved."

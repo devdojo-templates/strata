@@ -1,0 +1,80 @@
+<Props
+    image="/images/hero.jpg"
+    eyebrow="Private Real Estate"
+    heading="Exceptional homes, quietly sold"
+    body="Strata represents a small, curated collection of the finest residences — never more than twenty at a time."
+    primaryText="Explore the Collection"
+    primaryLink="/properties"
+    secondaryText="Talk to an Agent"
+    secondaryLink="/contact"
+    scrollHint="Scroll to discover"
+    showCards="1"
+    :items="[]"
+/>
+<!--
+    The opening statement: dusk photography filling the whole screen behind
+    the transparent nav, a serif headline on the left, and — on large
+    screens — the first three residences as small cards along the bottom
+    edge. Thread the listings in with :items; leave a button's text or the
+    scroll hint empty to hide it.
+-->
+<section id="hero" class="relative flex min-h-svh flex-col overflow-hidden">
+    <img src="{image}" alt="{heading}" class="absolute inset-0 size-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/25" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/15 to-transparent" aria-hidden="true"></div>
+
+    <div class="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pt-32 pb-9 sm:pt-36">
+
+        <div class="max-w-2xl">
+            <p class="flex items-center gap-3 text-xs font-medium tracking-[0.3em] text-white/80 uppercase" data-reveal>
+                <span class="size-1.5 rounded-full bg-white/80" aria-hidden="true"></span>
+                {eyebrow}
+            </p>
+
+            <h1 class="font-display reveal-1 mt-6 max-w-[16ch] text-5xl leading-[1.05] font-medium text-balance text-white sm:text-6xl lg:text-7xl" data-reveal>
+                {heading}
+            </h1>
+
+            <p class="reveal-2 mt-6 max-w-[40ch] text-lg/8 text-pretty text-white/85" data-reveal>{body}</p>
+
+            <div class="reveal-3 mt-8 flex flex-wrap items-center gap-3" data-reveal>
+                <If primaryText>
+                <a href="{primaryLink}" class="group flex items-center gap-3 rounded-full bg-white py-3 pr-4 pl-6 text-sm font-medium text-black transition-colors duration-200 hover:bg-white/90">
+                    {primaryText}
+                    <span class="flex size-7 items-center justify-center rounded-full bg-black text-white">
+                        <svg viewBox="0 0 16 16" class="size-3.5 fill-current transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true"><path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd"/></svg>
+                    </span>
+                </a>
+                </If>
+                <If secondaryText>
+                <a href="{secondaryLink}" class="rounded-full border border-white/40 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-colors duration-200 hover:border-white hover:bg-white/10">{secondaryText}</a>
+                </If>
+            </div>
+        </div>
+
+        <div class="mt-auto flex items-end justify-between gap-10 pt-12">
+            <If scrollHint>
+            <p class="scroll-hint flex items-center gap-3 text-sm text-white/75 max-sm:hidden" data-reveal>
+                {scrollHint}
+                <svg viewBox="0 0 16 16" class="size-4 fill-current" aria-hidden="true"><path fill-rule="evenodd" d="M8 2a.75.75 0 0 1 .75.75v8.69l3.22-3.22a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.22 3.22V2.75A.75.75 0 0 1 8 2Z" clip-rule="evenodd"/></svg>
+            </p>
+            </If>
+
+            <If showCards>
+            <div class="reveal-2 ml-auto flex items-end gap-4 max-lg:hidden" data-reveal>
+                <Foreach items="item">
+                    <a href="{item.url}" class="group block w-48">
+                        <span class="img-zoom block overflow-hidden rounded-xl outline-1 -outline-offset-1 outline-white/15">
+                            <img src="{item.image}" alt="{item.name}" class="aspect-[16/10] size-full object-cover" loading="lazy">
+                        </span>
+                        <span class="mt-2.5 block text-sm font-medium text-white">{item.name}</span>
+                        <span class="mt-0.5 block text-xs text-white/70">{item.location}</span>
+                    </a>
+                    <Break loop.iteration="3" />
+                </Foreach>
+            </div>
+            </If>
+        </div>
+
+    </div>
+</section>

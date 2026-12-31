@@ -1,0 +1,30 @@
+# The visual editor's contract for sections/cta.html.
+title: Call to action
+description: The closing invitation — full-bleed photography, centered serif headline, one button
+fields:
+    image:
+        type: image
+        label: Photograph
+        default: "/images/cta.jpg"
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "Explore Strata"
+    heading:
+        type: text
+        label: Heading
+        default: "Find the home that finds you back"
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 3
+        default: "Connect with our advisors for private guidance and a first look at residences that never reach the open market."
+    buttonText:
+        type: text
+        label: Button text
+        description: Leave empty to hide the button.
+        default: "Talk to an Agent"
+    buttonLink:
+        type: url
+        label: Button link
+        default: "/contact"

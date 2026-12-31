@@ -1,0 +1,55 @@
+<Props
+    :explore="[]"
+    brand="Strata"
+    tagline="A private real-estate practice representing a small collection of exceptional homes — chosen with care, sold with discretion."
+    exploreHeading="Explore"
+    contactHeading="Contact"
+    address="1200 Coast Village Road, Montecito, CA 93108"
+    email="hello@strata.estate"
+    phone="+1 (805) 555-0100"
+    copyright="© 2026 Strata Estates. All rights reserved."
+/>
+<!--
+    The footer: mark + tagline beside the link and contact columns, a grand
+    display wordmark, then the legal line under a hairline rule.
+-->
+<footer id="footer" class="border-t border-line bg-panel">
+    <div class="mx-auto w-full max-w-6xl px-6 pt-16 pb-10 sm:pt-20">
+
+        <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:gap-20">
+            <div class="max-w-sm">
+                <a href="/" aria-label="Homepage" class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 24 24" class="size-5 text-ink" fill="currentColor" aria-hidden="true"><path d="M4 9.8 12 3.2 20 9.8 V11.2 L12 4.6 4 11.2 Z M4 12.6 12 6 20 12.6 V15.4 L12 8.8 4 15.4 Z M4 16.8 12 10.2 20 16.8 V21.2 H4 Z"/></svg>
+                    <span class="font-display text-lg font-medium tracking-tight text-ink">{brand}</span>
+                </a>
+                <p class="mt-5 text-sm/6 text-muted">{tagline}</p>
+            </div>
+
+            <nav aria-label="Footer">
+                <p class="text-xs font-medium tracking-[0.2em] text-faint uppercase">{exploreHeading}</p>
+                <ul class="mt-4 flex flex-col gap-2.5">
+                    <Foreach explore="link">
+                        <li><a href="{link.url}" class="text-sm text-muted transition-colors duration-200 hover:text-ink">{link.text}</a></li>
+                    </Foreach>
+                </ul>
+            </nav>
+
+            <div>
+                <p class="text-xs font-medium tracking-[0.2em] text-faint uppercase">{contactHeading}</p>
+                <ul class="mt-4 flex flex-col gap-2.5 text-sm text-muted">
+                    <li class="max-w-52">{address}</li>
+                    <li><a href="mailto:{email}" class="transition-colors duration-200 hover:text-ink">{email}</a></li>
+                    <li><a href="tel:{phone}" class="transition-colors duration-200 hover:text-ink">{phone}</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- The grand wordmark — pure typography, clipped softly into the rule below. -->
+        <p class="font-display mt-16 text-center text-[clamp(4rem,16vw,11rem)] leading-none font-medium tracking-tight text-ink/[0.07] select-none" aria-hidden="true">{brand}</p>
+
+        <div class="mt-4 border-t border-line pt-6">
+            <p class="text-center text-xs text-faint">{copyright}</p>
+        </div>
+
+    </div>
+</footer>

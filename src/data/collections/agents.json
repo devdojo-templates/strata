@@ -1,0 +1,23 @@
+[
+    {
+        "name": "Adrienne Vale",
+        "role": "Founder & Principal Broker",
+        "email": "adrienne@strata.estate",
+        "phone": "+1 (805) 555-0121",
+        "photo": "/images/advisor-1.jpg"
+    },
+    {
+        "name": "Marcus Delgado",
+        "role": "Director of Private Sales",
+        "email": "marcus@strata.estate",
+        "phone": "+1 (805) 555-0134",
+        "photo": "/images/advisor-2.jpg"
+    },
+    {
+        "name": "Ingrid Sorensen",
+        "role": "Senior Estate Advisor",
+        "email": "ingrid@strata.estate",
+        "phone": "+1 (805) 555-0158",
+        "photo": "/images/advisor-3.jpg"
+    }
+]

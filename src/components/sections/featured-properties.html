@@ -1,0 +1,67 @@
+<Props
+    eyebrow="Featured Properties"
+    heading="Handpicked homes for refined living"
+    body="A first look at the residences we currently represent — each selected for its architecture, setting, and enduring value."
+    linkText="Explore all properties"
+    linkHref="/properties"
+    items
+/>
+<!--
+    The showcase: one grand card followed by a pair, drawn from
+    src/data/collections/properties.json. The card sizing lives in
+    site.css under .featured-grid. Only the first three properties show.
+-->
+<section id="featured-properties" class="border-t border-line bg-panel py-20 sm:py-28">
+    <div class="mx-auto w-full max-w-6xl px-6">
+
+        <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-6" data-reveal>
+            <div class="max-w-xl">
+                <p class="flex items-center gap-3 text-xs font-medium tracking-[0.3em] text-muted uppercase">
+                    <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                    {eyebrow}
+                </p>
+                <h2 class="font-display mt-6 text-3xl leading-[1.15] font-medium text-balance sm:text-[2.75rem]">{heading}</h2>
+                <p class="mt-5 text-base/7 text-pretty text-muted">{body}</p>
+            </div>
+
+            <If linkText>
+            <a href="{linkHref}" class="group flex shrink-0 items-center gap-2.5 text-sm font-medium text-ink">
+                {linkText}
+                <span class="flex size-8 items-center justify-center rounded-full border border-line transition-colors duration-200 group-hover:bg-accent group-hover:text-accent-ink">
+                    <svg viewBox="0 0 16 16" class="size-3.5 fill-current transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true"><path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd"/></svg>
+                </span>
+            </a>
+            </If>
+        </div>
+
+        <div class="featured-grid mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2">
+            <Foreach items="item">
+                <a href="{item.url}" class="group block" data-reveal>
+                    <div class="img-zoom card-media relative overflow-hidden rounded-2xl">
+                        <img src="{item.image}" alt="{item.name}" class="size-full object-cover" loading="lazy">
+                        <span class="absolute top-4 left-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium text-black backdrop-blur-sm">{item.tag}</span>
+                    </div>
+                    <div class="mt-6 flex flex-wrap items-start justify-between gap-x-8 gap-y-2">
+                        <div>
+                            <h3 class="font-display text-2xl font-medium text-ink">{item.name}</h3>
+                            <p class="mt-2 flex items-center gap-2 text-sm text-muted">
+                                <svg viewBox="0 0 20 20" class="size-4 fill-faint" aria-hidden="true"><path fill-rule="evenodd" d="m9.69 18.933.003.001C9.89 19.02 10 19 10 19s.11.02.308-.066l.002-.001.006-.003.018-.008a5.741 5.741 0 0 0 .281-.14c.186-.096.446-.24.757-.433.62-.384 1.445-.966 2.274-1.765C15.302 14.988 17 12.493 17 9A7 7 0 1 0 3 9c0 3.492 1.698 5.988 3.355 7.584a13.731 13.731 0 0 0 2.273 1.765 11.842 11.842 0 0 0 .976.544l.062.029.018.008.006.003ZM10 11.25a2.25 2.25 0 1 0 0-4.5 2.25 2.25 0 0 0 0 4.5Z" clip-rule="evenodd"/></svg>
+                                {item.location}
+                            </p>
+                        </div>
+                        <p class="font-display text-xl font-medium text-ink">{item.price}</p>
+                    </div>
+                    <p class="mt-4 flex items-center gap-3 border-t border-line pt-4 text-sm text-muted">
+                        <span>{item.beds} Beds</span>
+                        <span class="text-faint" aria-hidden="true">·</span>
+                        <span>{item.baths} Baths</span>
+                        <span class="text-faint" aria-hidden="true">·</span>
+                        <span>{item.sqft} Sq Ft</span>
+                    </p>
+                </a>
+                <Break loop.iteration="3" />
+            </Foreach>
+        </div>
+
+    </div>
+</section>

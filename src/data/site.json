@@ -1,0 +1,42 @@
+{
+    "name": "Strata",
+    "theme": {
+        "palette": "sand",
+        "fonts": "playfair-inter",
+        "fonts_url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap",
+        "appearance": "light",
+        "appearance_class": ""
+    },
+    "nav_links": [
+        {
+            "text": "Properties",
+            "url": "/properties"
+        },
+        {
+            "text": "About",
+            "url": "/about"
+        },
+        {
+            "text": "Contact",
+            "url": "/contact"
+        }
+    ],
+    "footer_explore": [
+        {
+            "text": "Properties for sale",
+            "url": "/properties"
+        },
+        {
+            "text": "Our story",
+            "url": "/about"
+        },
+        {
+            "text": "Meet the advisors",
+            "url": "/about"
+        },
+        {
+            "text": "Contact us",
+            "url": "/contact"
+        }
+    ]
+}

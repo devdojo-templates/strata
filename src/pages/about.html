@@ -1,0 +1,26 @@
+<!-- The story of the practice, served at /about. -->
+<LayoutsMain title="About" description="Strata is a small team of estate advisors representing exceptional homes with care, discretion, and deep local knowledge.">
+
+    <SectionsPageHeader
+        eyebrow="Our Story"
+        heading="A quieter way to buy and sell exceptional homes"
+        body="Strata began with a simple conviction: the finest homes deserve more attention than a listing portal can give them." />
+
+    <SectionsSplit
+        eyebrow="The Practice"
+        heading="Founded on restraint"
+        body="Most brokerages measure themselves by volume. We measure ourselves by fit — the right family in the right rooms, a sale both sides feel good about years later. That is why we cap the portfolio, decline more listings than we accept, and walk every home before it carries our name."
+        image="/images/vellum.jpg"
+        align="left" />
+
+    <SectionsIntro
+        eyebrow="By the Numbers"
+        lead="Eighteen years of quiet work, measured in homes matched rather than volume moved."
+        body="The numbers tell a simple story: a small portfolio, an unhurried process, and owners who stay in touch long after the closing."
+        :items="stats" />
+
+    <SectionsTeam :items="agents" />
+
+    <SectionsCta />
+
+</LayoutsMain>

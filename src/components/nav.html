@@ -1,0 +1,52 @@
+<Props
+    :links="[]"
+    variant="solid"
+    brand="Strata"
+    ctaText="Talk to an Agent"
+    ctaLink="/contact"
+/>
+<!--
+    The site header. Every color rides the --nav-* variables (site.css), so
+    the bar can invert between its two states: variant "overlay" starts
+    transparent with white text over the page's opening photograph, then the
+    panel pill fades in and the colors flip to ink once the page scrolls.
+    The layered-house mark is inline SVG so it follows the theme's ink.
+-->
+<header id="header" data-nav="{variant}" class="fixed inset-x-0 top-0 z-40 pt-4 sm:pt-5">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+
+        <div class="nav-bar relative flex items-center gap-2 rounded-full py-2.5 pr-2.5 pl-6">
+
+            <a href="/" aria-label="Homepage" class="flex items-center gap-2.5 text-(--nav-ink) transition-colors duration-300">
+                <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M4 9.8 12 3.2 20 9.8 V11.2 L12 4.6 4 11.2 Z M4 12.6 12 6 20 12.6 V15.4 L12 8.8 4 15.4 Z M4 16.8 12 10.2 20 16.8 V21.2 H4 Z"/></svg>
+                <span class="font-display text-lg font-medium tracking-tight">{brand}</span>
+            </a>
+
+            <nav class="absolute left-1/2 flex -translate-x-1/2 items-center gap-1 max-lg:hidden" aria-label="Main">
+                <Foreach links="link">
+                    <a href="{link.url}" class="rounded-full px-4 py-1.5 text-sm font-medium text-(--nav-muted) transition-colors duration-300 hover:bg-(--nav-hover) hover:text-(--nav-ink)">{link.text}</a>
+                </Foreach>
+            </nav>
+
+            <div class="ml-auto flex items-center gap-2">
+                <a href="{ctaLink}" class="rounded-full border border-(--nav-cta-border) bg-(--nav-cta-bg) px-5 py-2.5 text-sm font-medium text-(--nav-cta-ink) transition-colors duration-300 hover:opacity-90 max-sm:hidden">{ctaText}</a>
+                <button type="button" data-menu-button aria-expanded="false" aria-label="Toggle menu" class="flex size-10 items-center justify-center rounded-full border border-(--nav-border) text-(--nav-ink) transition-colors duration-300 lg:hidden">
+                    <svg viewBox="0 0 20 20" class="size-4 fill-current" aria-hidden="true"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 10.5a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Z" clip-rule="evenodd"/></svg>
+                </button>
+            </div>
+
+            <div data-mobile-panel class="absolute inset-x-0 top-full mt-2 rounded-3xl border border-line bg-panel p-3 shadow-xl shadow-ink/10 lg:hidden">
+                <nav class="flex flex-col" aria-label="Mobile">
+                    <Foreach links="link">
+                        <a href="{link.url}" class="rounded-xl px-4 py-3 text-[0.9375rem] font-medium text-ink transition-colors duration-200 hover:bg-raised">{link.text}</a>
+                    </Foreach>
+                </nav>
+                <div class="mt-2 border-t border-line pt-3">
+                    <a href="{ctaLink}" class="block rounded-full bg-accent px-4 py-3 text-center text-sm font-medium text-accent-ink">{ctaText}</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</header>

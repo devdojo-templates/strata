@@ -1,0 +1,40 @@
+<Props
+    eyebrow="The Advisors"
+    heading="The people behind every introduction"
+    body="A small team, deliberately — so every client works directly with a principal, never a hand-off."
+    items
+/>
+<!--
+    The advisors: portrait cards with direct lines, from
+    src/data/collections/agents.json.
+-->
+<section id="team" class="border-t border-line bg-panel py-20 sm:py-28">
+    <div class="mx-auto w-full max-w-6xl px-6">
+
+        <div class="max-w-2xl" data-reveal>
+            <p class="flex items-center gap-3 text-xs font-medium tracking-[0.3em] text-muted uppercase">
+                <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                {eyebrow}
+            </p>
+            <h2 class="font-display mt-6 text-3xl leading-[1.15] font-medium text-balance sm:text-[2.75rem]">{heading}</h2>
+            <p class="mt-5 text-base/7 text-pretty text-muted">{body}</p>
+        </div>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-3">
+            <Foreach items="item">
+                <div class="rounded-2xl border border-line bg-canvas p-6" data-reveal>
+                    <div class="img-zoom overflow-hidden rounded-xl">
+                        <img src="{item.photo}" alt="{item.name}" class="aspect-square size-full object-cover" loading="lazy">
+                    </div>
+                    <h3 class="font-display mt-6 text-xl font-medium text-ink">{item.name}</h3>
+                    <p class="mt-1.5 text-sm text-muted">{item.role}</p>
+                    <div class="mt-5 flex flex-col gap-1.5 border-t border-line pt-4 text-sm">
+                        <a href="mailto:{item.email}" class="text-muted transition-colors duration-200 hover:text-ink">{item.email}</a>
+                        <a href="tel:{item.phone}" class="text-muted transition-colors duration-200 hover:text-ink">{item.phone}</a>
+                    </div>
+                </div>
+            </Foreach>
+        </div>
+
+    </div>
+</section>

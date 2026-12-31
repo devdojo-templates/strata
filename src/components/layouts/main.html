@@ -1,0 +1,38 @@
+<Props title="Home" description="" navStyle="solid" />
+<!doctype html>
+<html lang="en" class="scroll-smooth {site.theme.appearance_class ?? ''}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{title} · {site.name}</title>
+    <meta name="description" content="{description}">
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- Playfair Display carries the headlines; Inter carries the body. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="{site.theme.fonts_url ?? 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap'}" rel="stylesheet">
+
+    <!-- Loads Tailwind and inlines the theme tokens plus src/css/site.css (motion + editorial utilities) -->
+    <Vite src="src/css/theme.css, src/css/site.css" />
+
+    <!-- Flag JS support before first paint so scroll reveals never flash (see main.js) -->
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="/js/main.js" defer></script>
+</head>
+<body data-instant-navigation class="min-h-dvh bg-canvas font-sans text-ink antialiased">
+
+    <!-- The site-wide nav. Its links live in src/data/site.json (nav_links); the markup is components/nav.html. -->
+    <Nav :links="site.nav_links" :variant="navStyle"/>
+
+    <!-- The floating header rides over this; pages that open with photography run it under the bar on purpose. The nav style rides on <main> too, so main.js can carry it onto the persistent header after an instant navigation. -->
+    <main class="relative" data-nav="{navStyle}">
+        <Slot />
+    </main>
+
+    <Footer :explore="site.footer_explore"/>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<Props
+    eyebrow="Why Strata"
+    heading="Because the right home begins with trust"
+    body="Strata is your partner in finding residences crafted for lasting value and comfort — guided by people who know these houses, and these streets, personally."
+    image="/images/living.jpg"
+    align="left"
+    linkText=""
+    linkHref="/contact"
+    :points="[]"
+/>
+<!--
+    The editorial split: photography on one side, the argument on the other.
+    Set align to choose the photograph's side; thread bullet points in from
+    a collection with :points (each needs title and body keys).
+-->
+<section id="split" class="py-20 sm:py-28">
+    <div class="mx-auto w-full max-w-6xl px-6">
+        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+
+            <If align="left">
+            <div class="img-zoom relative overflow-hidden rounded-2xl max-lg:order-first" data-reveal>
+                <img src="{image}" alt="{heading}" class="aspect-[4/5] size-full object-cover" loading="lazy">
+            </div>
+            </If>
+
+            <div data-reveal>
+                <p class="flex items-center gap-3 text-xs font-medium tracking-[0.3em] text-muted uppercase">
+                    <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                    {eyebrow}
+                </p>
+                <h2 class="font-display mt-6 text-3xl leading-[1.15] font-medium text-balance sm:text-[2.75rem]">{heading}</h2>
+                <p class="mt-6 text-base/8 text-pretty text-muted">{body}</p>
+
+                <div class="mt-10 flex flex-col gap-7">
+                    <Foreach points="point">
+                        <div class="flex gap-4">
+                            <span class="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent" aria-hidden="true">
+                                <svg viewBox="0 0 16 16" class="size-3 fill-current"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd"/></svg>
+                            </span>
+                            <div>
+                                <p class="font-medium text-ink">{point.title}</p>
+                                <p class="mt-1.5 text-sm/6 text-pretty text-muted">{point.body}</p>
+                            </div>
+                        </div>
+                    </Foreach>
+                </div>
+
+                <If linkText>
+                <a href="{linkHref}" class="group mt-10 inline-flex items-center gap-2.5 text-sm font-medium text-ink">
+                    {linkText}
+                    <span class="flex size-8 items-center justify-center rounded-full border border-line transition-colors duration-200 group-hover:bg-accent group-hover:text-accent-ink">
+                        <svg viewBox="0 0 16 16" class="size-3.5 fill-current transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true"><path fill-rule="evenodd" d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z" clip-rule="evenodd"/></svg>
+                    </span>
+                </a>
+                </If>
+            </div>
+
+            <If align="right">
+            <div class="img-zoom relative overflow-hidden rounded-2xl" data-reveal>
+                <img src="{image}" alt="{heading}" class="aspect-[4/5] size-full object-cover" loading="lazy">
+            </div>
+            </If>
+
+        </div>
+    </div>
+</section>

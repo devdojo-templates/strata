@@ -1,0 +1,38 @@
+# The visual editor's contract for sections/testimonials.html. The
+# quotes live in src/data/collections/testimonials.json.
+title: Testimonials
+description: A slow marquee of client quotes from the testimonials collection
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "Client Stories"
+    heading:
+        type: text
+        label: Heading
+        default: "Trusted by owners who value care"
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 3
+        default: "Every Strata client is guided with discretion and genuine attention — here is what they say about finding a home with us."
+    items:
+        type: repeater
+        label: Quotes
+        add_button_label: "Add quote"
+        item_label: name
+        source: testimonials
+        sub_fields:
+            quote:
+                type: textarea
+                label: Quote
+                rows: 4
+                default: "New quote"
+            name:
+                type: text
+                label: Name
+                default: "New client"
+            location:
+                type: text
+                label: Location
+                default: ""

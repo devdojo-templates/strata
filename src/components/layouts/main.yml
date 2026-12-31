@@ -1,0 +1,25 @@
+# The visual editor's contract for layouts/main.html — these fields
+# surface under the page's Layout settings. Field names are camelCase,
+# matching the props they fill.
+title: Main layout
+description: The site shell — themed head, floating nav, and footer
+fields:
+    title:
+        type: text
+        label: Page title
+        description: Shown in the browser tab before the site name.
+        default: "Home"
+    description:
+        type: textarea
+        label: Meta description
+        rows: 2
+        default: ""
+    navStyle:
+        type: select
+        label: Navigation style
+        description: Overlay starts the nav transparent with white text over the page's opening photograph; it settles onto the panel pill on scroll.
+        default: "solid"
+        options:
+            solid: Solid
+            overlay: Overlay
+

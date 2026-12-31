@@ -1,0 +1,53 @@
+# The visual editor's contract for sections/properties-grid.html. The
+# listings live in src/data/collections/properties.json.
+title: Properties grid
+description: Every residence in the portfolio, two to a row, from the properties collection
+fields:
+    items:
+        type: repeater
+        label: Properties
+        add_button_label: "Add property"
+        item_label: name
+        source: properties
+        sub_fields:
+            name:
+                type: text
+                label: Name
+                default: "New property"
+            url:
+                type: url
+                label: Page link
+                default: "/properties"
+            tag:
+                type: text
+                label: Badge
+                default: "For Sale"
+            location:
+                type: text
+                label: Location
+                default: ""
+            price:
+                type: text
+                label: Price
+                default: ""
+            beds:
+                type: text
+                label: Bedrooms
+                default: ""
+            baths:
+                type: text
+                label: Bathrooms
+                default: ""
+            sqft:
+                type: text
+                label: Square feet
+                default: ""
+            image:
+                type: image
+                label: Photograph
+                default: ""
+            excerpt:
+                type: textarea
+                label: Excerpt
+                rows: 3
+                default: ""

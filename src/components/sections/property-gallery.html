@@ -1,0 +1,26 @@
+<Props
+    imageOne="/images/living.jpg"
+    imageTwo="/images/kitchen.jpg"
+    imageThree="/images/pool.jpg"
+/>
+<!--
+    The gallery: one wide frame over a pair, all with the slow zoom
+    treatment.
+-->
+<section id="property-gallery" class="pb-16 sm:pb-20">
+    <div class="mx-auto w-full max-w-6xl px-6">
+        <div class="grid gap-6">
+            <div class="img-zoom overflow-hidden rounded-2xl" data-reveal>
+                <img src="{imageOne}" alt="Interior view" class="aspect-[16/8] size-full object-cover" loading="lazy">
+            </div>
+            <div class="grid gap-6 sm:grid-cols-2">
+                <div class="img-zoom overflow-hidden rounded-2xl" data-reveal>
+                    <img src="{imageTwo}" alt="Interior view" class="aspect-[4/3] size-full object-cover" loading="lazy">
+                </div>
+                <div class="img-zoom reveal-1 overflow-hidden rounded-2xl" data-reveal>
+                    <img src="{imageThree}" alt="Interior view" class="aspect-[4/3] size-full object-cover" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

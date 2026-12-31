@@ -1,0 +1,33 @@
+# The visual editor's contract for components/nav.html — these fields
+# surface under the Layout tab. Field names are camelCase, matching the props
+# they fill. The links repeater edits site.json's nav_links key.
+title: Navigation
+description: The floating header bar — mark, brand, links, and the agent call to action
+fields:
+    brand:
+        type: text
+        label: Brand name
+        default: "Strata"
+    links:
+        type: repeater
+        label: Navigation links
+        add_button_label: "Add link"
+        item_label: text
+        source: site.nav_links
+        sub_fields:
+            text:
+                type: text
+                label: Text
+                default: "New link"
+            url:
+                type: url
+                label: Link
+                default: "/"
+    ctaText:
+        type: text
+        label: Button text
+        default: "Talk to an Agent"
+    ctaLink:
+        type: url
+        label: Button link
+        default: "/contact"

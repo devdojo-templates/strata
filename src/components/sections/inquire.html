@@ -1,0 +1,31 @@
+<Props
+    heading="Arrange a private viewing"
+    body="Every showing is by appointment and guided by the advisor who knows the home best. Reach out and we will find an hour that suits you."
+    buttonText="Talk to an Agent"
+    buttonLink="/contact"
+    phone="+1 (805) 555-0100"
+    note="Enquiries are handled in strict confidence."
+/>
+<!--
+    The viewing invitation: a raised panel with the ask, the button, and a
+    direct line.
+-->
+<section id="inquire" class="pb-20 sm:pb-28">
+    <div class="mx-auto w-full max-w-6xl px-6">
+        <div class="rounded-3xl bg-accent px-8 py-12 text-center sm:px-16 sm:py-16" data-reveal>
+            <h2 class="font-display mx-auto max-w-[22ch] text-3xl leading-[1.15] font-medium text-balance text-accent-ink sm:text-4xl">{heading}</h2>
+            <p class="mx-auto mt-5 max-w-xl text-base/7 text-pretty text-accent-ink/75">{body}</p>
+            <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+                <If buttonText>
+                <a href="{buttonLink}" class="rounded-full bg-canvas px-7 py-3 text-sm font-medium text-ink transition-opacity duration-200 hover:opacity-90">{buttonText}</a>
+                </If>
+                <If phone>
+                <a href="tel:{phone}" class="rounded-full border border-accent-ink/30 px-7 py-3 text-sm font-medium text-accent-ink transition-colors duration-200 hover:border-accent-ink/70">{phone}</a>
+                </If>
+            </div>
+            <If note>
+            <p class="mt-7 text-xs text-accent-ink/60">{note}</p>
+            </If>
+        </div>
+    </div>
+</section>

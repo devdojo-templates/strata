@@ -1,0 +1,32 @@
+# The visual editor's contract for sections/inquire.html.
+title: Viewing invitation
+description: The accent panel asking for a private viewing — button, direct line, and note
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "Arrange a private viewing"
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 3
+        default: "Every showing is by appointment and guided by the advisor who knows the home best. Reach out and we will find an hour that suits you."
+    buttonText:
+        type: text
+        label: Button text
+        description: Leave empty to hide the button.
+        default: "Talk to an Agent"
+    buttonLink:
+        type: url
+        label: Button link
+        default: "/contact"
+    phone:
+        type: text
+        label: Phone number
+        description: Leave empty to hide the direct line.
+        default: "+1 (805) 555-0100"
+    note:
+        type: text
+        label: Small print
+        description: Leave empty to hide.
+        default: "Enquiries are handled in strict confidence."

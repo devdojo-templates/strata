@@ -1,0 +1,60 @@
+<Props
+    heading="About this home"
+    body="Write the story of the residence here — its architecture, its light, and the life it makes possible."
+    bodyTwo=""
+    highlightsHeading="Highlights"
+    highlightOne=""
+    highlightTwo=""
+    highlightThree=""
+    highlightFour=""
+/>
+<!--
+    The residence story: two paragraphs beside a highlights card. Leave a
+    highlight empty to drop its row; leave the second paragraph empty to
+    keep the story short.
+-->
+<section id="property-story" class="pb-16 sm:pb-20">
+    <div class="mx-auto w-full max-w-6xl px-6">
+        <div class="grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
+
+            <div data-reveal>
+                <h2 class="font-display text-3xl leading-[1.15] font-medium text-balance sm:text-4xl">{heading}</h2>
+                <p class="mt-6 text-base/8 text-pretty text-muted">{body}</p>
+                <If bodyTwo>
+                <p class="mt-5 text-base/8 text-pretty text-muted">{bodyTwo}</p>
+                </If>
+            </div>
+
+            <div class="reveal-1 self-start rounded-2xl border border-line bg-panel p-8" data-reveal>
+                <p class="text-xs font-medium tracking-[0.2em] text-faint uppercase">{highlightsHeading}</p>
+                <ul class="mt-5 flex flex-col">
+                    <If highlightOne>
+                    <li class="flex items-center gap-3.5 border-t border-line py-3.5 text-sm text-ink">
+                        <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                        {highlightOne}
+                    </li>
+                    </If>
+                    <If highlightTwo>
+                    <li class="flex items-center gap-3.5 border-t border-line py-3.5 text-sm text-ink">
+                        <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                        {highlightTwo}
+                    </li>
+                    </If>
+                    <If highlightThree>
+                    <li class="flex items-center gap-3.5 border-t border-line py-3.5 text-sm text-ink">
+                        <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                        {highlightThree}
+                    </li>
+                    </If>
+                    <If highlightFour>
+                    <li class="flex items-center gap-3.5 border-t border-line py-3.5 text-sm text-ink">
+                        <span class="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+                        {highlightFour}
+                    </li>
+                    </If>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,46 @@
+<Props
+    eyebrow="Client Stories"
+    heading="Trusted by owners who value care"
+    body="Every Strata client is guided with discretion and genuine attention — here is what they say about finding a home with us."
+    items
+/>
+<!--
+    Client quotes in a slow marquee — the row holds the collection twice so
+    the loop is seamless; it pauses on hover. The quotes live in
+    src/data/collections/testimonials.json.
+-->
+<section id="testimonials" class="overflow-hidden py-20 sm:py-28">
+    <div class="mx-auto w-full max-w-6xl px-6">
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+            <p class="flex items-center justify-center gap-3 text-xs font-medium tracking-[0.3em] text-muted uppercase">
+                <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+                {eyebrow}
+            </p>
+            <h2 class="font-display mt-6 text-3xl leading-[1.15] font-medium text-balance sm:text-[2.75rem]">{heading}</h2>
+            <p class="mt-5 text-base/7 text-pretty text-muted">{body}</p>
+        </div>
+    </div>
+
+    <div class="marquee mt-14" data-reveal>
+        <div class="marquee-track flex gap-6 pr-6">
+            <Foreach items="item">
+                <figure class="w-[22rem] shrink-0 rounded-2xl border border-line bg-panel p-8">
+                    <blockquote class="font-display text-lg/8 text-pretty text-ink">“{item.quote}”</blockquote>
+                    <figcaption class="mt-6 border-t border-line pt-5 text-sm">
+                        <p class="font-medium text-ink">{item.name}</p>
+                        <p class="mt-1 text-faint">{item.location}</p>
+                    </figcaption>
+                </figure>
+            </Foreach>
+            <Foreach items="item">
+                <figure class="w-[22rem] shrink-0 rounded-2xl border border-line bg-panel p-8" aria-hidden="true">
+                    <blockquote class="font-display text-lg/8 text-pretty text-ink">“{item.quote}”</blockquote>
+                    <figcaption class="mt-6 border-t border-line pt-5 text-sm">
+                        <p class="font-medium text-ink">{item.name}</p>
+                        <p class="mt-1 text-faint">{item.location}</p>
+                    </figcaption>
+                </figure>
+            </Foreach>
+        </div>
+    </div>
+</section>

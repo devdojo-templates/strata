@@ -1,0 +1,317 @@
+/*
+    Strata — theme aliases, editorial utilities, and the motion system.
+
+    This file is inlined right after Tailwind by @vite in the layout, so
+    everything here applies to every page. The tokens below become real
+    Tailwind utilities: bg-canvas, text-ink, text-muted, border-line,
+    bg-panel, text-accent, and so on.
+*/
+
+@theme {
+    /*
+        The palette, aliased onto the semantic theme tokens in
+        src/css/theme.css — change the theme and the whole site
+        follows. The sans/display fonts live there too.
+    */
+    --color-canvas: var(--background);
+    --color-panel: var(--card);
+    --color-raised: var(--secondary);
+    --color-line: var(--border);
+
+    /* Text */
+    --color-ink: var(--foreground);
+    --color-muted: var(--muted-foreground);
+    --color-faint: color-mix(in oklab, var(--muted-foreground) 60%, var(--background));
+
+    /* The accent — Strata's deep greige, used for buttons, links, and rules */
+    --color-accent: var(--primary);
+    --color-accent-ink: var(--primary-foreground);
+    --color-accent-soft: color-mix(in oklab, var(--primary) 8%, var(--background));
+    --color-accent-deep: color-mix(in oklab, var(--primary) 84%, black);
+
+    /* One easing for everything interactive: fast in, long soft settle */
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Cross-page navigation fades — the whole site feels like one surface. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: ease;
+}
+
+html {
+    background-color: var(--color-canvas);
+}
+
+/* One stray wide element must never give the whole page a sideways scroll. */
+body {
+    overflow-x: clip;
+}
+
+::selection {
+    background-color: var(--color-ink);
+    color: var(--color-canvas);
+}
+
+/* Reduce the default focus halo to a crisp accent ring. */
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/*
+    The reveal system. main.js adds .js to <html> before first paint, then an
+    IntersectionObserver flips .is-visible as each [data-reveal] element
+    scrolls into view. Without JavaScript nothing is ever hidden. Stagger a
+    group with the reveal-N utility classes below.
+*/
+.js [data-reveal] {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+        opacity 0.9s var(--ease-spring),
+        translate 0.9s var(--ease-spring);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.reveal-1 { --reveal-delay: 90ms; }
+.reveal-2 { --reveal-delay: 180ms; }
+.reveal-3 { --reveal-delay: 270ms; }
+.reveal-4 { --reveal-delay: 360ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+
+    .marquee-track {
+        animation: none;
+    }
+
+    .img-zoom img {
+        transition: none;
+    }
+}
+
+/*
+    Photography treatment: every framed image eases into a slow, restrained
+    zoom under the cursor — the gallery-wall feel.
+*/
+.img-zoom {
+    overflow: hidden;
+}
+
+.img-zoom img {
+    transition: scale 1.2s var(--ease-out-quart);
+}
+
+.img-zoom:hover img {
+    scale: 1.045;
+}
+
+/*
+    The header: one set of --nav-* variables drives every color in the bar,
+    so the whole thing can invert between its two states. Solid pages (and
+    any page once scrolled) read ink-on-panel; pages that open with
+    photography set data-nav="overlay" and start transparent with fixed
+    white text — the photograph underneath is always dark, in every palette.
+    main.js sets data-scrolled and the panel pill fades in.
+*/
+#header {
+    --nav-ink: var(--color-ink);
+    --nav-muted: var(--color-muted);
+    --nav-hover: var(--color-raised);
+    --nav-border: var(--color-line);
+    --nav-cta-bg: var(--color-accent);
+    --nav-cta-ink: var(--color-accent-ink);
+    --nav-cta-border: transparent;
+}
+
+#header[data-nav='overlay']:not([data-scrolled]) {
+    --nav-ink: white;
+    --nav-muted: color-mix(in oklab, white 78%, transparent);
+    --nav-hover: color-mix(in oklab, white 14%, transparent);
+    --nav-border: color-mix(in oklab, white 40%, transparent);
+    --nav-cta-bg: transparent;
+    --nav-cta-ink: white;
+    --nav-cta-border: color-mix(in oklab, white 45%, transparent);
+}
+
+#header .nav-bar {
+    background-color: color-mix(in oklab, var(--color-panel) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 1px 2px color-mix(in oklab, var(--color-ink) 5%, transparent),
+        0 10px 30px -14px color-mix(in oklab, var(--color-ink) 12%, transparent);
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+#header[data-nav='overlay']:not([data-scrolled]) .nav-bar {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    box-shadow: none;
+}
+
+#header[data-scrolled] .nav-bar {
+    box-shadow:
+        0 1px 2px color-mix(in oklab, var(--color-ink) 7%, transparent),
+        0 18px 44px -18px color-mix(in oklab, var(--color-ink) 26%, transparent);
+}
+
+/* The mobile menu panel — unfolds under the header as a soft sheet. */
+[data-mobile-panel] {
+    opacity: 0;
+    translate: 0 -8px;
+    visibility: hidden;
+    transition:
+        opacity 0.28s var(--ease-out-quart),
+        translate 0.28s var(--ease-out-quart),
+        visibility 0s linear 0.28s;
+}
+
+.menu-open [data-mobile-panel] {
+    opacity: 1;
+    translate: 0 0;
+    visibility: visible;
+    transition:
+        opacity 0.32s var(--ease-out-quart),
+        translate 0.32s var(--ease-out-quart),
+        visibility 0s;
+}
+
+.menu-open {
+    overflow: hidden;
+}
+
+/*
+    The testimonial marquee. The track holds the card row twice; the
+    animation slides one full copy's width for a seamless loop. Pauses on
+    hover so the quotes can be read.
+*/
+.marquee {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+    width: max-content;
+    animation: marquee-slide 55s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* The hero's scroll hint: the arrow drifts down and back, slowly. */
+.scroll-hint svg {
+    animation: hint-drift 2.2s ease-in-out infinite;
+}
+
+@keyframes hint-drift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-hint svg {
+        animation: none;
+    }
+}
+
+/*
+    The featured-properties showcase: the first card runs the full row with
+    a wider frame; the pair below keeps the classic 4:3.
+*/
+.featured-grid .card-media {
+    aspect-ratio: 4 / 3;
+}
+
+.featured-grid > :first-child {
+    grid-column: 1 / -1;
+}
+
+.featured-grid > :first-child .card-media {
+    aspect-ratio: 16 / 8;
+}
+
+/* The properties index grid keeps every frame at 4:3. */
+.properties-grid .card-media {
+    aspect-ratio: 4 / 3;
+}
+
+/*
+    Long-form typography for the property stories and the about page,
+    applied via class="prose". Headings ride the display serif.
+*/
+.prose {
+    color: color-mix(in oklab, var(--color-ink) 84%, transparent);
+    font-size: 1.0625rem;
+    line-height: 1.9;
+}
+
+.prose > * + * {
+    margin-top: 1.5em;
+}
+
+.prose h2 {
+    margin-top: 2.4em;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.prose h3 {
+    margin-top: 2em;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.prose a {
+    color: var(--color-ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+}
+
+.prose a:hover {
+    text-decoration-color: var(--color-ink);
+}
+
+.prose strong {
+    color: var(--color-ink);
+    font-weight: 600;
+}

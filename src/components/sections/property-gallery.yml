@@ -1,0 +1,16 @@
+# The visual editor's contract for sections/property-gallery.html.
+title: Property gallery
+description: One wide photograph over a pair
+fields:
+    imageOne:
+        type: image
+        label: Wide photograph
+        default: "/images/living.jpg"
+    imageTwo:
+        type: image
+        label: Left photograph
+        default: "/images/kitchen.jpg"
+    imageThree:
+        type: image
+        label: Right photograph
+        default: "/images/pool.jpg"

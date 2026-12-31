@@ -1,0 +1,38 @@
+# The visual editor's contract for sections/split.html. Bullet points
+# thread in from a collection via :points (title and body keys).
+title: Editorial split
+description: Photography beside an argument — eyebrow, heading, copy, optional points and link
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "Why Strata"
+    heading:
+        type: text
+        label: Heading
+        default: "Because the right home begins with trust"
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 4
+        default: "Strata is your partner in finding residences crafted for lasting value and comfort — guided by people who know these houses, and these streets, personally."
+    image:
+        type: image
+        label: Photograph
+        default: "/images/living.jpg"
+    align:
+        type: select
+        label: Photograph side
+        default: "left"
+        options:
+            left: Left
+            right: Right
+    linkText:
+        type: text
+        label: Link text
+        description: Leave empty to hide the link.
+        default: ""
+    linkHref:
+        type: url
+        label: Link
+        default: "/contact"

@@ -1,0 +1,45 @@
+# The visual editor's contract for sections/team.html. The advisors
+# live in src/data/collections/agents.json.
+title: Advisors
+description: Portrait cards with direct lines, from the agents collection
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "The Advisors"
+    heading:
+        type: text
+        label: Heading
+        default: "The people behind every introduction"
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 3
+        default: "A small team, deliberately — so every client works directly with a principal, never a hand-off."
+    items:
+        type: repeater
+        label: Advisors
+        add_button_label: "Add advisor"
+        item_label: name
+        source: agents
+        sub_fields:
+            name:
+                type: text
+                label: Name
+                default: "New advisor"
+            role:
+                type: text
+                label: Role
+                default: ""
+            email:
+                type: text
+                label: Email address
+                default: ""
+            phone:
+                type: text
+                label: Phone number
+                default: ""
+            photo:
+                type: image
+                label: Portrait
+                default: ""

@@ -1,0 +1,22 @@
+<Props
+    eyebrow="Strata"
+    heading="Page title"
+    body=""
+/>
+<!--
+    The inner-page opener: an eyebrow and a grand serif heading with room
+    for the floating nav above. Solid canvas — photography pages use
+    property-hero instead.
+-->
+<section id="page-header" class="pt-40 pb-14 sm:pt-48 sm:pb-16">
+    <div class="mx-auto w-full max-w-6xl px-6">
+        <p class="flex items-center gap-3 text-xs font-medium tracking-[0.3em] text-muted uppercase" data-reveal>
+            <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            {eyebrow}
+        </p>
+        <h1 class="font-display reveal-1 mt-6 max-w-[18ch] text-4xl leading-[1.08] font-medium text-balance sm:text-6xl" data-reveal>{heading}</h1>
+        <If body>
+        <p class="reveal-2 mt-6 max-w-2xl text-lg/8 text-pretty text-muted" data-reveal>{body}</p>
+        </If>
+    </div>
+</section>

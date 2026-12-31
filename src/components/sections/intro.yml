@@ -1,0 +1,38 @@
+# The visual editor's contract for sections/intro.html. The numbers
+# live in src/data/collections/stats.json.
+title: Introduction
+description: Eyebrow, serif lead paragraph, supporting copy, and the stats row from the stats collection
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "About Strata"
+    lead:
+        type: textarea
+        label: Lead statement
+        rows: 3
+        default: "Strata specializes in homes of rare character — each one walked, studied, and chosen before it carries our name."
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 4
+        default: "We connect discerning buyers with residences that blend enduring architecture, comfort, and lasting value. With discretion and care at our core, Strata offers certainty in every purchase."
+    items:
+        type: repeater
+        label: Statistics
+        add_button_label: "Add statistic"
+        item_label: label
+        source: stats
+        sub_fields:
+            value:
+                type: text
+                label: Value
+                default: "10"
+            suffix:
+                type: text
+                label: Suffix
+                default: "+"
+            label:
+                type: text
+                label: Label
+                default: "New statistic"

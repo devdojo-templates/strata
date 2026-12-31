@@ -1,0 +1,76 @@
+# The visual editor's contract for sections/featured-properties.html.
+# The listings live in src/data/collections/properties.json — the
+# section shows the first three.
+title: Featured properties
+description: The showcase — one grand card and a pair, from the properties collection
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "Featured Properties"
+    heading:
+        type: text
+        label: Heading
+        default: "Handpicked homes for refined living"
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 3
+        default: "A first look at the residences we currently represent — each selected for its architecture, setting, and enduring value."
+    linkText:
+        type: text
+        label: Link text
+        description: Leave empty to hide the link.
+        default: "Explore all properties"
+    linkHref:
+        type: url
+        label: Link
+        default: "/properties"
+    items:
+        type: repeater
+        label: Properties
+        add_button_label: "Add property"
+        item_label: name
+        source: properties
+        sub_fields:
+            name:
+                type: text
+                label: Name
+                default: "New property"
+            url:
+                type: url
+                label: Page link
+                default: "/properties"
+            tag:
+                type: text
+                label: Badge
+                default: "For Sale"
+            location:
+                type: text
+                label: Location
+                default: ""
+            price:
+                type: text
+                label: Price
+                default: ""
+            beds:
+                type: text
+                label: Bedrooms
+                default: ""
+            baths:
+                type: text
+                label: Bathrooms
+                default: ""
+            sqft:
+                type: text
+                label: Square feet
+                default: ""
+            image:
+                type: image
+                label: Photograph
+                default: ""
+            excerpt:
+                type: textarea
+                label: Excerpt
+                rows: 3
+                default: ""

@@ -1,0 +1,43 @@
+# The visual editor's contract for sections/property-story.html.
+title: Property story
+description: The residence story beside a highlights card
+fields:
+    heading:
+        type: text
+        label: Heading
+        default: "About this home"
+    body:
+        type: textarea
+        label: First paragraph
+        rows: 5
+        default: "Write the story of the residence here — its architecture, its light, and the life it makes possible."
+    bodyTwo:
+        type: textarea
+        label: Second paragraph
+        description: Leave empty to keep the story short.
+        rows: 5
+        default: ""
+    highlightsHeading:
+        type: text
+        label: Highlights heading
+        default: "Highlights"
+    highlightOne:
+        type: text
+        label: First highlight
+        description: Leave empty to hide.
+        default: ""
+    highlightTwo:
+        type: text
+        label: Second highlight
+        description: Leave empty to hide.
+        default: ""
+    highlightThree:
+        type: text
+        label: Third highlight
+        description: Leave empty to hide.
+        default: ""
+    highlightFour:
+        type: text
+        label: Fourth highlight
+        description: Leave empty to hide.
+        default: ""

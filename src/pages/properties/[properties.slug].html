@@ -1,0 +1,29 @@
+{{-- Dynamic property page: one URL per entry of src/data/collections/properties.json, matched on `slug` — properties is the entry. Add an entry there to list a new property. --}}
+<LayoutsMain :title="properties.name" :description="properties.description">
+
+    <SectionsPropertyHero
+        :name="properties.name"
+        :location="properties.locationFull"
+        :tag="properties.tag"
+        :price="properties.price"
+        :beds="properties.beds"
+        :baths="properties.baths"
+        :sqft="properties.sqft"
+        :image="properties.image" />
+
+    <SectionsPropertyStory
+        :body="properties.body"
+        :bodyTwo="properties.bodyTwo"
+        :highlightOne="properties.highlightOne"
+        :highlightTwo="properties.highlightTwo"
+        :highlightThree="properties.highlightThree"
+        :highlightFour="properties.highlightFour" />
+
+    <SectionsPropertyGallery
+        :imageOne="properties.imageOne"
+        :imageTwo="properties.imageTwo"
+        :imageThree="properties.imageThree" />
+
+    <SectionsInquire />
+
+</LayoutsMain>

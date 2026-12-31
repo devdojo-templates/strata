@@ -1,0 +1,42 @@
+# The visual editor's contract for sections/property-hero.html.
+title: Property hero
+description: The property opener — serif name, address, four stat cards, and the lead photograph
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "Property Details"
+    name:
+        type: text
+        label: Property name
+        default: "The Residence"
+    location:
+        type: text
+        label: Address
+        description: Leave empty to hide the address row.
+        default: ""
+    tag:
+        type: text
+        label: Badge
+        description: Leave empty to hide the badge.
+        default: "For Sale"
+    price:
+        type: text
+        label: Price
+        default: ""
+    beds:
+        type: text
+        label: Bedrooms
+        default: ""
+    baths:
+        type: text
+        label: Bathrooms
+        default: ""
+    sqft:
+        type: text
+        label: Square feet
+        default: ""
+    image:
+        type: image
+        label: Lead photograph
+        default: "/images/hero.jpg"

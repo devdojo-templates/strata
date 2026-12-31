@@ -1,0 +1,18 @@
+# The visual editor's contract for sections/page-header.html.
+title: Page header
+description: The inner-page opener — eyebrow and a grand serif heading
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "Strata"
+    heading:
+        type: text
+        label: Heading
+        default: "Page title"
+    body:
+        type: textarea
+        label: Supporting copy
+        description: Leave empty to hide.
+        rows: 3
+        default: ""

@@ -1,0 +1,21 @@
+{
+    "name": "Strata",
+    "dialect": "html",
+    "description": "An elegant luxury real-estate site — a full-bleed dusk hero, serif-display property pages with stat cards, a curated portfolio grid, and warm editorial storytelling.",
+    "icon": "🏛️",
+    "repo": "https://github.com/devdojo-templates/strata",
+    "order": 16,
+    "category": "business",
+    "theme": "light",
+    "accent": "#423b31",
+    "themeable": true,
+    "palette": "sand",
+    "fonts": "playfair-inter",
+    "appearance": "light",
+    "pages": [
+        "Home",
+        "Properties",
+        "About",
+        "Contact"
+    ]
+}

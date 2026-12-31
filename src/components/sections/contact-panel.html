@@ -1,0 +1,75 @@
+<Props
+    formHeading="Tell us what you are looking for"
+    formBody="Share a little about the home you have in mind and an advisor will reply within one business day."
+    buttonText="Send enquiry"
+    officeHeading="The Office"
+    address="1200 Coast Village Road, Montecito, CA 93108"
+    hours="Monday – Saturday, 9am – 6pm"
+    email="hello@strata.estate"
+    phone="+1 (805) 555-0100"
+    note="Prefer to talk first? Call the office and ask for any of our advisors."
+/>
+<!--
+    The contact spread: the enquiry form beside the office card. The form is
+    presentation markup — connect it to your email or form service after
+    export.
+-->
+<section id="contact-panel" class="pb-20 sm:pb-28">
+    <div class="mx-auto w-full max-w-6xl px-6">
+        <div class="grid gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
+
+            <div data-reveal>
+                <h2 class="font-display text-2xl font-medium sm:text-3xl">{formHeading}</h2>
+                <p class="mt-4 text-base/7 text-pretty text-muted">{formBody}</p>
+
+                <form class="mt-10 grid gap-6 sm:grid-cols-2" action="#" method="get">
+                    <label class="block">
+                        <span class="text-sm font-medium text-ink">Full name</span>
+                        <input type="text" name="name" autocomplete="name" class="mt-2 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink placeholder:text-faint" placeholder="Alexandra Grey">
+                    </label>
+                    <label class="block">
+                        <span class="text-sm font-medium text-ink">Email address</span>
+                        <input type="email" name="email" autocomplete="email" class="mt-2 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink placeholder:text-faint" placeholder="you@example.com">
+                    </label>
+                    <label class="block sm:col-span-2">
+                        <span class="text-sm font-medium text-ink">Phone</span>
+                        <input type="tel" name="phone" autocomplete="tel" class="mt-2 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink placeholder:text-faint" placeholder="+1 (000) 000-0000">
+                    </label>
+                    <label class="block sm:col-span-2">
+                        <span class="text-sm font-medium text-ink">Message</span>
+                        <textarea name="message" rows="5" class="mt-2 w-full rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink placeholder:text-faint" placeholder="The neighborhoods, the light, the space you need…"></textarea>
+                    </label>
+                    <div class="sm:col-span-2">
+                        <button type="submit" class="rounded-full bg-accent px-7 py-3 text-sm font-medium text-accent-ink transition-colors duration-200 hover:bg-accent-deep">{buttonText}</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="reveal-1 self-start rounded-2xl border border-line bg-panel p-8" data-reveal>
+                <p class="text-xs font-medium tracking-[0.2em] text-faint uppercase">{officeHeading}</p>
+                <ul class="mt-5 flex flex-col text-sm">
+                    <li class="border-t border-line py-4">
+                        <p class="text-faint">Address</p>
+                        <p class="mt-1.5 text-ink">{address}</p>
+                    </li>
+                    <li class="border-t border-line py-4">
+                        <p class="text-faint">Hours</p>
+                        <p class="mt-1.5 text-ink">{hours}</p>
+                    </li>
+                    <li class="border-t border-line py-4">
+                        <p class="text-faint">Email</p>
+                        <a href="mailto:{email}" class="mt-1.5 block text-ink transition-colors duration-200 hover:text-accent">{email}</a>
+                    </li>
+                    <li class="border-t border-line py-4">
+                        <p class="text-faint">Phone</p>
+                        <a href="tel:{phone}" class="mt-1.5 block text-ink transition-colors duration-200 hover:text-accent">{phone}</a>
+                    </li>
+                </ul>
+                <If note>
+                <p class="mt-4 text-sm/6 text-pretty text-muted">{note}</p>
+                </If>
+            </div>
+
+        </div>
+    </div>
+</section>

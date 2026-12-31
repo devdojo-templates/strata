@@ -1,0 +1,101 @@
+# The visual editor's contract for sections/hero.html: each field maps
+# to a prop in the component's props. Defaults fill any attribute the page
+# doesn't pass. Field names are camelCase, matching the props they fill.
+# The property cards draw from src/data/collections/properties.json —
+# the section shows the first three.
+title: Hero
+description: The full-screen opening photograph — serif headline, calls to action, scroll hint, and the first three residences as cards
+fields:
+    image:
+        type: image
+        label: Photograph
+        default: "/images/hero.jpg"
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "Private Real Estate"
+    heading:
+        type: text
+        label: Heading
+        default: "Exceptional homes, quietly sold"
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 3
+        default: "Strata represents a small, curated collection of the finest residences — never more than twenty at a time."
+    primaryText:
+        type: text
+        label: Primary button text
+        description: Leave empty to hide the button.
+        default: "Explore the Collection"
+    primaryLink:
+        type: url
+        label: Primary button link
+        default: "/properties"
+    secondaryText:
+        type: text
+        label: Secondary button text
+        description: Leave empty to hide the button.
+        default: "Talk to an Agent"
+    secondaryLink:
+        type: url
+        label: Secondary button link
+        default: "/contact"
+    scrollHint:
+        type: text
+        label: Scroll hint
+        description: The line beside the arrow in the bottom corner. Leave empty to hide.
+        default: "Scroll to discover"
+    showCards:
+        type: toggle
+        label: Show property cards
+        description: The first three residences along the bottom edge, on large screens.
+        default: "1"
+    items:
+        type: repeater
+        label: Properties
+        add_button_label: "Add property"
+        item_label: name
+        source: properties
+        sub_fields:
+            name:
+                type: text
+                label: Name
+                default: "New property"
+            url:
+                type: url
+                label: Page link
+                default: "/properties"
+            tag:
+                type: text
+                label: Badge
+                default: "For Sale"
+            location:
+                type: text
+                label: Location
+                default: ""
+            price:
+                type: text
+                label: Price
+                default: ""
+            beds:
+                type: text
+                label: Bedrooms
+                default: ""
+            baths:
+                type: text
+                label: Bathrooms
+                default: ""
+            sqft:
+                type: text
+                label: Square feet
+                default: ""
+            image:
+                type: image
+                label: Photograph
+                default: ""
+            excerpt:
+                type: textarea
+                label: Excerpt
+                rows: 3
+                default: ""

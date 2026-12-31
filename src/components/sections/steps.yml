@@ -1,0 +1,38 @@
+# The visual editor's contract for sections/steps.html. The steps live
+# in src/data/collections/steps.json.
+title: Process steps
+description: Three numbered movements from the steps collection
+fields:
+    eyebrow:
+        type: text
+        label: Eyebrow
+        default: "How It Works"
+    heading:
+        type: text
+        label: Heading
+        default: "A seamless path to your new home"
+    body:
+        type: textarea
+        label: Supporting copy
+        rows: 3
+        default: "Finding and securing a home with Strata is simple, transparent, and unhurried — every step guided with care."
+    items:
+        type: repeater
+        label: Steps
+        add_button_label: "Add step"
+        item_label: title
+        source: steps
+        sub_fields:
+            number:
+                type: text
+                label: Number
+                default: "01"
+            title:
+                type: text
+                label: Title
+                default: "New step"
+            body:
+                type: textarea
+                label: Copy
+                rows: 4
+                default: ""
